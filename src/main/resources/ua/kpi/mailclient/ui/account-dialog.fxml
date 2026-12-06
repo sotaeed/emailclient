@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ButtonBar?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Вікно додавання облікового запису (рис. 2.10 записки) -->
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ua.kpi.mailclient.ui.AccountDialogController"
+      spacing="10" prefWidth="520" styleClass="dialog-root">
+    <padding>
+        <Insets top="14" right="14" bottom="14" left="14"/>
+    </padding>
+
+    <GridPane hgap="10" vgap="8">
+        <columnConstraints>
+            <ColumnConstraints minWidth="130"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+        <Label text="Ім'я відправника" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="nameField" promptText="Наприклад, Іван Петренко" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <Label text="Адреса" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="emailField" promptText="name@gmail.com" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        <Label text="Пароль" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <PasswordField fx:id="passwordField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <Label fx:id="presetLabel" wrapText="true" styleClass="hint" minHeight="-Infinity"/>
+
+    <TitledPane fx:id="serversPane" text="Параметри серверів" expanded="false" animated="false">
+        <GridPane hgap="10" vgap="8">
+            <columnConstraints>
+                <ColumnConstraints minWidth="130"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+                <ColumnConstraints minWidth="40"/>
+                <ColumnConstraints maxWidth="80"/>
+            </columnConstraints>
+            <Label text="Протокол отримання" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <ChoiceBox fx:id="protocolChoice" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            <Label text="Сервер отримання" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="incomingHostField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            <Label text="Порт" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+            <TextField fx:id="incomingPortField" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+            <Label text="Сервер SMTP" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <TextField fx:id="smtpHostField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            <Label text="Порт" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+            <TextField fx:id="smtpPortField" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+            <Label text="Усі з'єднання встановлюються через TLS." styleClass="hint"
+                   GridPane.rowIndex="3" GridPane.columnIndex="0" GridPane.columnSpan="4"/>
+        </GridPane>
+    </TitledPane>
+
+    <Label fx:id="resultLabel" wrapText="true" minHeight="-Infinity" prefHeight="-1"/>
+
+    <ButtonBar>
+        <buttons>
+            <Button fx:id="testButton" text="Перевірити підключення" onAction="#onTest" ButtonBar.buttonData="LEFT"/>
+            <Button fx:id="saveButton" text="Зберегти" defaultButton="true" onAction="#onSave" ButtonBar.buttonData="OK_DONE"/>
+            <Button fx:id="cancelButton" text="Скасувати" cancelButton="true" onAction="#onCancel" ButtonBar.buttonData="CANCEL_CLOSE"/>
+        </buttons>
+    </ButtonBar>
+</VBox>

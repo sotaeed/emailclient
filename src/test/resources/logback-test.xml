@@ -1,0 +1,13 @@
+<configuration>
+    <!-- Під час тестів журнал виводиться лише в консоль і лише попередження: файл журналу
+         програми (%APPDATA%\EmailClient\logs) і папка logs у проєкті не змінюються. -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <charset>UTF-8</charset>
+            <pattern>%d{HH:mm:ss.SSS} %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+    <root level="WARN">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+</configuration>

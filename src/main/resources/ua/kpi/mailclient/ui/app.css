@@ -1,0 +1,9 @@
+.root {-fx-font-size: 13px;}
+.message-subject {-fx-font-size: 16px; -fx-font-weight: bold;}
+.message-meta {-fx-text-fill: #555555;}
+.table-row-cell.unread {-fx-font-weight: bold;}
+.status-bar {
+    -fx-padding: 4 8 4 8;
+    -fx-border-color: #d0d0d0 transparent transparent transparent;
+    -fx-alignment: center-left;
+}

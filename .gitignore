@@ -1,0 +1,17 @@
+# Maven
+target/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+out/
+
+# ОС
+.DS_Store
+Thumbs.db
+
+# Локальні дані застосунку під час розробки
+*.db
+*.db-wal
+*.db-shm
+logs/
