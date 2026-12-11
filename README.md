@@ -11,7 +11,7 @@
 - SLF4J + Logback
 - JUnit 5
 - Maven
-- 
+
 ## Де зберігаються дані
 
 | Що | Windows |
